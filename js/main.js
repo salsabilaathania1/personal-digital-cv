@@ -439,3 +439,69 @@
   pick(nodes[0]);
   document.querySelector("[data-open-ftth]")?.addEventListener("click", () => document.getElementById("open-ftth-btn")?.click());
 })();
+
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // stiker bisa diseret
+  document.querySelectorAll("[data-drag]").forEach((el) => {
+    let sx, sy, ox = 0, oy = 0, on = false;
+    el.addEventListener("pointerdown", (e) => { on = true; sx = e.clientX; sy = e.clientY; el.setPointerCapture(e.pointerId); });
+    el.addEventListener("pointermove", (e) => {
+      if (!on) return;
+      el.style.setProperty("--dx", ox + e.clientX - sx + "px");
+      el.style.setProperty("--dy", oy + e.clientY - sy + "px");
+    });
+    const end = (e) => { if (!on) return; on = false; ox += e.clientX - sx; oy += e.clientY - sy; };
+    el.addEventListener("pointerup", end);
+    el.addEventListener("pointercancel", end);
+  });
+  // angka menghitung saat terlihat
+  const run = (el) => {
+    const to = parseFloat(el.dataset.count), dec = +el.dataset.dec || 0, suf = el.dataset.suffix || "";
+    if (reduce) { el.textContent = to.toFixed(dec) + suf; return; }
+    const t0 = performance.now();
+    const tick = (t) => {
+      const p = Math.min((t - t0) / 1400, 1), v = to * (1 - Math.pow(1 - p, 3));
+      el.textContent = v.toFixed(dec) + suf;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } }), { threshold: 0.6 });
+  document.querySelectorAll("[data-count]").forEach((el) => io.observe(el));
+  // garis pengalaman terisi saat scroll
+  const stack = document.querySelector(".exp-stack");
+  if (stack) {
+    const upd = () => {
+      const r = stack.getBoundingClientRect();
+      const p = Math.max(0, Math.min(1, (innerHeight * 0.6 - r.top) / r.height));
+      stack.style.setProperty("--p", reduce ? 1 : p);
+    };
+    addEventListener("scroll", upd, { passive: true });
+    upd();
+  }
+  // galeri: sembunyikan foto yang belum ada, lightbox saat diklik
+  const sec = document.querySelector("[data-gallery]");
+  if (sec) {
+    const check = () => { if (!sec.querySelector(".polaroid")) sec.hidden = true; };
+    sec.querySelectorAll(".polaroid").forEach((f) => {
+      const img = f.querySelector("img");
+      const bad = () => { f.remove(); check(); };
+      img.addEventListener("error", bad);
+      if (img.complete && img.naturalWidth === 0) bad();
+      f.addEventListener("click", () => {
+        const box = document.createElement("div");
+        box.className = "lightbox";
+        box.innerHTML = '<figure><img alt=""><figcaption></figcaption></figure>';
+        box.querySelector("img").src = img.src;
+        box.querySelector("img").alt = img.alt;
+        box.querySelector("figcaption").textContent = f.querySelector("figcaption").textContent;
+        const close = () => { box.remove(); removeEventListener("keydown", esc); };
+        const esc = (e) => { if (e.key === "Escape") close(); };
+        box.addEventListener("click", close);
+        addEventListener("keydown", esc);
+        document.body.appendChild(box);
+      });
+    });
+  }
+})();

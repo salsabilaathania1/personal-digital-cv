@@ -35,7 +35,7 @@ Website ini menampilkan profil profesional **Salsabila Athania Dewi**, mahasiswa
 - **HTML5** — Struktur semantik, ARIA attributes, dan metadata SEO dasar.
 - **CSS3** — Custom properties (Light/Dark theme), CSS Grid, Flexbox, backdrop-filter, dan `@media print`.
 - **JavaScript (Vanilla ES6+)** — IntersectionObserver, kalkulasi link budget FTTH, manajemen modal, dan Web Clipboard API.
-- **Google Fonts** — `Inter`.
+- **Google Fonts** — `Plus Jakarta Sans` dan `Inter`.
 - **Platform AI Coding** — Google Antigravity.
 - **Hosting & Repository** — GitHub (Public) & Vercel.
 
@@ -71,3 +71,11 @@ personal-digital-cv-salsabila/
 2. **Deploy ke Vercel:**
    - Buka [vercel.com](https://vercel.com), login menggunakan akun GitHub Salsabila, lalu klik **Add New → Project**.
    - Pilih repository yang baru dibuat dan klik **Deploy** hingga mendapatkan URL `.vercel.app`.
+
+## Menambah Foto
+
+- `assets/profile.jpg` — foto profil
+- `assets/certs/` — foto sertifikat (`sekretaris-hmj.jpg`, `sekretaris-warna-jurusan.jpg`, `best-volunteer-eff-2024.jpg`)
+- `assets/gallery/` — dokumentasi (`magang-1.jpg`, `organisasi-1.jpg`, `volunteer-1.jpg`, `kampus-1.jpg`, `proyek-1.jpg`, `lainnya-1.jpg`)
+
+Foto yang belum ada otomatis disembunyikan.
