@@ -244,6 +244,18 @@
         "Pengalamatan IPv4/IPv6, subnetting, dan konfigurasi perangkat jaringan dasar."
       ],
       pills: ["TCP/IP", "OSI Model", "IPv4/IPv6", "Subnetting"]
+    },
+    "cert-srwe": {
+      tag: "SERTIFIKASI // CISCO NETWORKING ACADEMY",
+      title: "Cisco Networking Academy: CCNA Switching, Routing, and Wireless Essentials",
+      summary:
+        "Kursus kedua dari tiga seri persiapan CCNA, diselesaikan di Politeknik Negeri Semarang (diterbitkan 26 Juni 2025, 70 jam pelajaran).",
+      points: [
+        "Konfigurasi switching: VLAN, trunking, STP, EtherChannel, dan routing antar-VLAN.",
+        "Layanan dan keamanan jaringan: DHCP, FHRP, keamanan LAN, serta jaringan nirkabel (WLAN).",
+        "Routing: konsep routing statis dan OSPF single-area."
+      ],
+      pills: ["VLAN", "STP", "EtherChannel", "OSPF", "WLAN"]
     }
   };
 
