@@ -79,3 +79,13 @@ personal-digital-cv-salsabila/
 - `assets/gallery/` — dokumentasi (`magang-1.jpg`, `organisasi-1.jpg`, `volunteer-1.jpg`, `kampus-1.jpg`, `proyek-1.jpg`, `lainnya-1.jpg`)
 
 Foto yang belum ada otomatis disembunyikan.
+
+## Kantong Foto
+
+Satu foto per bagian, tampil di tengah dan agak besar.
+
+- `assets/about/about-1.jpg` — foto bagian Tentang saya
+- `assets/kegiatan/` — `magang-1.jpg`, `effection-1.jpg`, `hmj-1.jpg`, `warna-1.jpg`
+
+Foto yang belum ada otomatis disembunyikan; klik foto untuk memperbesar.
+- `assets/certs/` — foto sertifikat: `ccna.jpg`, `itn.jpg`, `srwe.jpg`, `sekretaris-hmj.jpg`, `sekretaris-warna-jurusan.jpg`, `best-volunteer-eff-2024.jpg`
