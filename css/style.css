@@ -1306,3 +1306,30 @@ html[data-theme="dark"] .pillar-goal .skill-ico{background:var(--bg-primary);col
 @media(max-width:900px){.pillars{grid-template-columns:1fr}}
 
 html[data-theme="dark"] .section-title,.section-title{background:none!important}
+
+/* Kantong foto (Tentang saya & kegiatan): satu foto, di tengah, ukuran sedang, tanpa dipotong */
+.photo-pocket{display:flex;justify-content:center;margin-top:1.4rem}
+.photo-pocket figure{margin:0;width:fit-content;max-width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg-secondary);cursor:zoom-in}
+.photo-pocket img{display:block;width:auto;height:auto;max-width:min(420px,100%);max-height:340px;transition:transform .4s ease}
+.photo-pocket figure:hover img{transform:scale(1.03)}
+.photo-pocket figure:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.photo-pocket img{transition:none}}
+
+/* HP: orbit tidak melebihi layar */
+html{overflow-x:clip}
+@media(max-width:560px){.orbit{--s:min(440px,74vw)}}
+
+.cert-thumb{cursor:zoom-in}
+
+/* Foto kegiatan: kecil, di samping daftar kegiatan (bukan di bawah) */
+.exp-card:has(.photo-pocket figure){display:grid;grid-template-columns:minmax(0,1fr) 190px;column-gap:1.8rem;align-items:start}
+.exp-card:has(.photo-pocket figure)>.exp-top{grid-column:1/-1}
+.exp-card:has(.photo-pocket figure)>.exp-list{grid-column:1;max-width:none}
+.exp-card .photo-pocket{grid-column:2;grid-row:2;margin-top:.2rem}
+.exp-card .photo-pocket figure{border-radius:12px}
+.exp-card .photo-pocket img{max-width:190px;max-height:250px}
+@media(max-width:700px){
+  .exp-card:has(.photo-pocket figure){display:block}
+  .exp-card .photo-pocket{justify-content:flex-start;margin-top:1rem}
+  .exp-card .photo-pocket img{max-width:min(200px,60vw)}
+}
