@@ -1,0 +1,6 @@
+FOTO KEGIATAN (1 foto per kegiatan, format .jpg)
+  Magang PT Telkom Akses : magang-1.jpg
+  EFFECTION 2025         : effection-1.jpg
+  HMJ Teknik Elektro     : hmj-1.jpg
+  WARNA 2024             : warna-1.jpg
+Belum ada = otomatis tidak tampil. Kecilkan foto dulu (maks. sekitar 300 KB).
